@@ -1,14 +1,67 @@
 body {
     margin: 0;
     background-color: #FEC0CE;
+    font-family: "Fira Code", monospace;
+    font-weight: 500;
+    color: #2E282A;
 }
 
 #CLOCK {
     margin: 100px 0 0;
     text-align: center;
-    font-family: "Fira Code", monospace;
-    font-weight: 500;
     font-size: 120px;
-    color: #2E282A;
-    line-height: 1;
+}
+
+#PERIOD {
+    margin-left: 16px;
+    font-size: 40px;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 8px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    background-color: #C4C4C4;
+}
+
+#SWITCH {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#FORMAT {
+    display: none;
+}
+
+.slider {
+    position: relative;
+    width: 40px;
+    height: 20px;
+    border-radius: 10px;
+    background-color: #2E282A;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #FEC0CE;
+    transition: transform 0.2s;
+}
+
+#FORMAT:checked+.slider::before {
+    transform: translateX(20px);
 }
